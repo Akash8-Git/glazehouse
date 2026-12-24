@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glazehouse | Hand-glazed stoneware</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17203a;--blue:#1f3a93;--bg:#eef0ee;--card:#fff;--ochre:#e2a63b;--sage:#bcd0c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:24px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #0002}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font:1.6rem 'Young Serif',serif;color:var(--blue)}
+nav{display:flex;gap:28px}
+.tools{display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 24px;border-radius:40px;font-weight:600;transition:transform .2s,background .2s}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+#menu{display:none}
+.hero{background:var(--blue);color:#fff;padding:56px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);margin-bottom:20px}
+.hero p{max-width:46ch;margin-bottom:28px}
+.hero .btn{background:var(--ochre);color:var(--ink)}
+.stage{background:var(--bg);border-radius:300px 300px 16px 16px;padding:40px 24px 24px;text-align:center;color:var(--ink)}
+.stage svg{width:80%;max-height:280px}
+.swatches{display:flex;justify-content:center;gap:12px;margin:12px 0}
+.swatches button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0004}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+section{padding:72px 0}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cats button{background:var(--sage);padding:20px;border-radius:120px 120px 12px 12px;font:1.2rem 'Young Serif',serif}
+.cats button:hover{background:var(--ochre)}
+.cats svg{width:70%;height:120px;display:block;margin:auto}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+input,select{padding:11px 16px;border:1px solid #0004;border-radius:40px;background:#fff}
+.controls input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.card{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.pic{background:var(--bg);border-radius:8px;padding:16px}
+.pic svg{width:100%;height:170px;transition:transform .3s}
+.pic:hover svg{transform:scale(1.08) rotate(-3deg)}
+.wish{position:absolute;top:24px;right:24px;font-size:1.6rem;z-index:1;color:var(--blue)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .btn{margin-top:auto;padding:9px}
+.promo{background:var(--ochre)}
+.promo .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+blockquote{border-top:3px solid var(--blue);padding-top:16px}
+.news{background:var(--sage);text-align:center}
+.news form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.news input{width:min(340px,100%)}
+footer{background:var(--ink);color:#fff;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+dialog{border:0;color:var(--ink);padding:24px;background:#fff}
+dialog::backdrop{background:#17203a99}
+#cart{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%)}
+#quick{margin:auto;width:min(480px,92%);border-radius:16px}
+#quick svg{width:100%;height:220px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #0002}
+.qty button{width:32px;height:32px;border:1px solid #0004;border-radius:50%;margin:0 6px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:40px;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+#toast.show{opacity:1}
+@media(max-width:800px){
+ .hero .wrap,.reviews{grid-template-columns:1fr}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ #menu{display:block}
+ nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px 4%}
+ nav.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <a href="#" class="logo">Glazehouse</a>
+  <nav id="nav"><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#offer">Offer</a><a href="#reviews">Reviews</a></nav>
+  <div class="tools"><button id="openCart" class="btn">Cart (<span id="count">0</span>)</button></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Pick your glaze. Set your table.</h1>
+    <p>Stoneware thrown in small batches and dipped by hand, so no two pieces are quite alike.</p>
+    <a class="btn" href="#shop">Shop the collection</a>
+  </div>
+  <div class="stage">
+    <div id="heroArt"></div>
+    <div class="swatches" id="swatches"></div>
+    <p id="glazeName" aria-live="polite" style="margin:0 auto"></p>
+  </div>
+</div></div>
+
+<section id="categories"><div class="wrap"><h2>Shop by piece</h2><div class="cats" id="cats"></div></div></section>
+
+<section id="shop"><div class="wrap">
+  <h2>The collection</h2>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search pieces" aria-label="Search pieces">
+    <select id="filter" aria-label="Category"><option value="all">All pieces</option><option value="mug">Mugs</option><option value="bowl">Bowls</option><option value="plate">Plates</option><option value="vase">Vases</option><option value="saved">Saved</option></select>
+    <select id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="promo" id="offer"><div class="wrap">
+  <div><h2 style="margin:0">Winter table offer</h2><p>Take 15% off orders of $100 or more. It applies in your cart automatically.</p></div>
+  <a href="#shop" class="btn">Fill your table</a>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2>From our customers’ kitchens</h2>
+  <div class="reviews">
+    <blockquote><p>“The mug holds heat well and the handle fits my whole hand.”</p><b>Priya S.</b></blockquote>
+    <blockquote><p>“My bowls arrived wrapped carefully. The blue is even richer in person.”</p><b>Daniel R.</b></blockquote>
+    <blockquote><p>“I bought one plate to try and came back for five more.”</p><b>Mei L.</b></blockquote>
+  </div>
+</div></section>
+
+<section class="news"><div class="wrap">
+  <h2>Hear about new kiln batches</h2>
+  <form id="form" novalidate>
+    <input id="email" type="email" placeholder="you@example.com" aria-label="Email address">
+    <button class="btn">Sign me up</button>
+  </form>
+  <p id="msg" role="status"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="logo" style="color:#fff">Glazehouse</div><p>Hand-glazed stoneware for everyday meals.</p><p>© 2026 Glazehouse</p></div></footer>
+
+<dialog id="cart" aria-label="Shopping cart">
+  <div class="row"><h3>Your cart</h3><button data-close aria-label="Close cart">✕</button></div>
+  <div id="items"></div>
+  <div id="totals"></div>
+</dialog>
+<dialog id="quick" aria-label="Product details"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const glazes = {'Cobalt':'#2f4fb5','Celadon':'#8fb5a1','Honey':'#d99a2b','Oxblood':'#8c2f39'};
+
+const products = [
+ ['Morning Mug','mug',28,4.9,'Cobalt','Holds 350 ml, with a wide, comfortable handle.'],
+ ['Studio Mug','mug',24,4.6,'Honey','A 250 ml cup for coffee or tea.'],
+ ['Ramen Bowl','bowl',38,4.8,'Oxblood','Deep and roomy, for noodles and broth.'],
+ ['Breakfast Bowl','bowl',26,4.7,'Celadon','Sized for porridge, fruit or soup.'],
+ ['Dinner Plate','plate',34,4.8,'Cobalt','27 cm across with a raised rim.'],
+ ['Side Plate','plate',22,4.5,'Honey','18 cm, for toast, cake or starters.'],
+ ['Bud Vase','vase',32,4.7,'Celadon','A narrow neck that suits a few stems.'],
+ ['Harvest Vase','vase',64,4.9,'Oxblood','Tall and full-bellied, for big branches.']
+].map(([name,type,price,rating,glaze,info],id)=>({id,name,type,price,rating,glaze,info}));
+
+const shapes = {
+ mug:'<path d="M130 55h15a30 30 0 010 60h-15v-16h13a14 14 0 000-28h-13z"/><path d="M45 40h95v80q0 25-25 25H70q-25 0-25-25z"/>',
+ bowl:'<path d="M25 65h150q-5 65-55 75H80Q30 130 25 65z"/>',
+ plate:'<ellipse cx="100" cy="100" rx="90" ry="45"/><ellipse cx="100" cy="96" rx="62" ry="28" fill="#fff" opacity=".25"/>',
+ vase:'<path d="M80 15h40l-6 35q45 25 32 70-6 30-30 30H84q-24 0-30-30-13-45 32-70z"/>'
+};
+const art = (type,glaze,label) => `<svg viewBox="0 0 200 165" role="img" aria-label="${label}" fill="${glazes[glaze]}">${shapes[type]}</svg>`;
+
+let cart = {}, wished = new Set();
+
+function toast(text){
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(()=>$('toast').classList.remove('show'),1800);
+}
+
+function setGlaze(g){
+  $('heroArt').innerHTML = art('vase',g,g+' vase');
+  $('glazeName').textContent = g+' glaze';
+  $('swatches').innerHTML = Object.keys(glazes).map(n=>`<button data-glaze="${n}" style="background:${glazes[n]}" aria-label="${n}" aria-pressed="${n===g}"></button>`).join('');
+}
+
+function render(){
+  const q = $('search').value.trim().toLowerCase(), f = $('filter').value, s = $('sort').value;
+  const list = products.filter(p =>
+    (f==='all' || (f==='saved' ? wished.has(p.id) : p.type===f)) &&
+    `${p.name} ${p.glaze}`.toLowerCase().includes(q));
+  if(s) list.sort((a,b)=> s==='low' ? a.price-b.price : s==='high' ? b.price-a.price : b.rating-a.rating);
+  $('grid').innerHTML = list.map(p=>`
+    <article class="card">
+      <button class="wish" data-wish="${p.id}" aria-label="Save ${p.name}" aria-pressed="${wished.has(p.id)}">${wished.has(p.id)?'♥':'♡'}</button>
+      <button class="pic" data-view="${p.id}" aria-label="Quick view ${p.name}">${art(p.type,p.glaze,p.name)}</button>
+      <h3>${p.name}</h3>
+      <div class="row"><span>${p.glaze} · ★ ${p.rating}</span><b>$${p.price}</b></div>
+      <button class="btn" data-add="${p.id}">Add to cart</button>
+    </article>`).join('') || '<p>No pieces found. Try another search, or choose “All pieces”.</p>';
+}
+
+function renderCart(){
+  const rows = Object.entries(cart).map(([id,n])=>({...products[id],n}));
+  const sub = rows.reduce((t,p)=>t+p.price*p.n,0);
+  const off = sub>=100 ? sub*.15 : 0;
+  $('count').textContent = rows.reduce((t,p)=>t+p.n,0);
+  $('items').innerHTML = rows.map(p=>`
+    <div class="item">
+      <div><b>${p.name}</b><br>$${p.price*p.n}</div>
+      <div class="qty"><button data-qty="${p.id}" data-d="-1" aria-label="Remove one ${p.name}">−</button>${p.n}<button data-qty="${p.id}" data-d="1" aria-label="Add one ${p.name}">+</button></div>
+    </div>`).join('') || '<p>Your cart is empty. Add a piece from the collection.</p>';
+  $('totals').innerHTML = rows.length ? `
+    <p>Discount: −$${off.toFixed(2)}</p>
+    <h3>Total: $${(sub-off).toFixed(2)}</h3>
+    <button class="btn" id="checkout">Check out</button>` : '';
+}
+function change(id,d){
+  cart[id] = (cart[id]||0)+d;
+  if(cart[id]<1) delete cart[id];
+  renderCart();
+}
+
+function quickView(p){
+  $('quick').innerHTML = `<div class="row"><h3>${p.name}</h3><button data-close aria-label="Close">✕</button></div>
+    ${art(p.type,p.glaze,p.name)}<p>${p.info} Dishwasher safe.</p>
+    <div class="row"><b>$${p.price}</b><button class="btn" data-add="${p.id}">Add to cart</button></div>`;
+  $('quick').showModal();
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('nav a')) $('nav').classList.remove('open');
+  const b = e.target.closest('button');
+  if(!b) return;
+  const d = b.dataset;
+  if(d.glaze){ setGlaze(d.glaze); $('swatches').querySelector(`[data-glaze="${d.glaze}"]`).focus(); }
+  if(d.add){ change(d.add,1); toast(products[d.add].name+' added to cart'); }
+  if(d.qty) change(d.qty,+d.d);
+  if(d.view) quickView(products[d.view]);
+  if(d.wish){ const id=+d.wish; wished.has(id)?wished.delete(id):wished.add(id); toast(wished.has(id)?'Saved':'Removed from saved'); render(); }
+  if(d.cat){ $('filter').value=d.cat; $('search').value=''; render(); $('shop').scrollIntoView(); }
+  if('close' in d) b.closest('dialog').close();
+  if(b.id==='openCart') $('cart').showModal();
+  if(b.id==='checkout') $('totals').innerHTML='<p>This is a demo store, so no payment is taken. Connect a payment provider to accept orders.</p>';
+  if(b.id==='menu') b.setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+});
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok = $('email').value && $('email').checkValidity();
+  $('msg').textContent = ok ? 'Email accepted. (Demo: nothing is sent yet.)' : 'Enter a full email address, like name@example.com.';
+  if(ok) e.target.reset();
+});
+
+$('search').addEventListener('input',render);
+$('filter').addEventListener('change',render);
+$('sort').addEventListener('change',render);
+
+$('cats').innerHTML = [['mug','Mugs','Cobalt'],['bowl','Bowls','Oxblood'],['plate','Plates','Honey'],['vase','Vases','Celadon']]
+  .map(([t,n,g])=>`<button data-cat="${t}">${art(t,g,'')}${n}</button>`).join('');
+setGlaze('Cobalt'); render(); renderCart();
+</script>
+</body>
+</html>
